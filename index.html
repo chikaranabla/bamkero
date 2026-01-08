@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WHERE IS KERO?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- CRT Scanline Overlay -->
+        <div class="scanlines"></div>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen">
+            <h1 class="title glitch" data-text="WHERE IS KERO?">WHERE IS KERO?</h1>
+            <div class="subtitle">Find Ryosuke!</div>
+
+            <div class="character-preview">
+                <div class="preview-item target">
+                    <img src="image/ryosuke_2.png" alt="Ryosuke">
+                    <span class="preview-label positive">+100</span>
+                </div>
+                <div class="vs-text">VS</div>
+                <div class="preview-item enemy">
+                    <img src="image/kero_1.png" alt="Kero">
+                    <span class="preview-label negative">-50</span>
+                </div>
+            </div>
+
+            <div class="controls-info">
+                <div class="control-item">
+                    <span class="key">← →</span>
+                    <span class="desc">MOVE</span>
+                </div>
+                <div class="control-item">
+                    <span class="key">ENTER</span>
+                    <span class="desc">SHOOT</span>
+                </div>
+            </div>
+
+            <button id="start-btn" class="btn">START GAME</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen hidden">
+            <div class="game-header">
+                <div class="score-display">
+                    <span class="label">SCORE</span>
+                    <span id="score" class="value">00000</span>
+                </div>
+                <div class="lives-display">
+                    <span class="label">LIVES</span>
+                    <div class="lives-container" id="lives-container">
+                        <span class="life-heart" id="life-1">&#9829;</span>
+                        <span class="life-heart" id="life-2">&#9829;</span>
+                        <span class="life-heart" id="life-3">&#9829;</span>
+                    </div>
+                </div>
+                <div class="timer-display">
+                    <span class="label">TIME</span>
+                    <div class="timer-bar">
+                        <div id="timer-fill" class="timer-fill"></div>
+                    </div>
+                    <span id="timer-text" class="timer-text">60</span>
+                </div>
+            </div>
+            <div class="hit-counter">
+                <span class="counter-label">HIT COUNT</span>
+                <div class="counter-items">
+                    <span class="counter-item ryosuke">
+                        <img src="image/ryosuke_1.png" alt="ryosuke" class="counter-img">
+                        <span class="counter-name">ryosuke:</span><span id="hit-ryosuke">0</span>
+                    </span>
+                    <span class="counter-item kero">
+                        <img src="image/kero_1.png" alt="kero" class="counter-img">
+                        <span class="counter-name">kero:</span><span id="hit-kero">0</span>
+                    </span>
+                    <span class="counter-item dobby">
+                        <img src="image/doby.png" alt="dobby" class="counter-img">
+                        <span class="counter-name">dobby:</span><span id="hit-dobby">0</span>
+                    </span>
+                    <span class="counter-item yamaguchi">
+                        <img src="image/yamaguti.png" alt="yamaguchi" class="counter-img">
+                        <span class="counter-name">yamaguchi:</span><span id="hit-yamaguchi">0</span>
+                    </span>
+                </div>
+            </div>
+            <canvas id="game-canvas"></canvas>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="screen hidden">
+            <h2 class="gameover-title">GAME OVER</h2>
+            <div class="final-score">
+                <span class="label">FINAL SCORE</span>
+                <span id="final-score" class="big-score">00000</span>
+            </div>
+            <div id="rank" class="rank">S</div>
+            <div class="final-stats">
+                <div class="stat-row">
+                    <img src="image/ryosuke_1.png" alt="ryosuke" class="stat-img">
+                    <span>ryosuke:</span><span id="final-ryosuke">0</span>
+                </div>
+                <div class="stat-row">
+                    <img src="image/kero_1.png" alt="kero" class="stat-img">
+                    <span>kero:</span><span id="final-kero">0</span>
+                </div>
+                <div class="stat-row">
+                    <img src="image/doby.png" alt="dobby" class="stat-img">
+                    <span>dobby:</span><span id="final-dobby">0</span>
+                </div>
+                <div class="stat-row">
+                    <img src="image/yamaguti.png" alt="yamaguchi" class="stat-img">
+                    <span>yamaguchi:</span><span id="final-yamaguchi">0</span>
+                </div>
+            </div>
+            <button id="retry-btn" class="btn">RETRY</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
